@@ -5,8 +5,9 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join, dirname, basename, resolve } from 'node:path';
 import process from 'node:process';
 
-const INPUT = process.env.INPUT_DIR ?? '/input';
+const INPUT = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
-  writeFileSync(join('/output', name), readFileSync(path, 'utf8').replace(/([^\n])([^\n])/ug, '$2$1'));
+  const out = join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', basename(name, '.in') + '.out');
+  writeFileSync(out, readFileSync(path, 'utf8').replace(/([^\n])([^\n])/ug, '$2$1'));
 }
